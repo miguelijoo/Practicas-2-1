@@ -1,0 +1,41 @@
+# Entradas de las cuatro pruebas
+0 FFFF
+1 FFFE
+2 0000
+3 A55A
+4 8001
+# Por prueba: recuento, ACC final, QR final
+20 DEAD
+21 DEAD
+22 DEAD
+23 DEAD
+24 DEAD
+25 DEAD
+26 DEAD
+27 DEAD
+28 DEAD
+29 DEAD
+2A DEAD
+2B DEAD
+@
+30
+@
+# FFFF y FFFE: un cero, en el ultimo bit
+LDAQ 0
+ZEROS32 20
+STAQ 21
+# FFFF y FFFF: ningun cero
+LDA 0
+LDQ 0
+ZEROS32 23
+STAQ 24
+# 0000 y 0000: 32 ceros
+LDA 2
+LDQ 2
+ZEROS32 26
+STAQ 27
+# A55A y 8001: 22 ceros
+LDAQ 3
+ZEROS32 29
+STAQ 2A
+HALT
