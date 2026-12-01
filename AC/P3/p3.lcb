@@ -1,13 +1,13 @@
 $
 PC+1->PC:t1
 PC->MAR:t0
-GPR(AD)->MAR:t3·q1 + t3·q2 + t3·q3 + t3·q4 + t3·q5 + t5·q5 + t4·q6 + t6·q6 + t3·q7
-GPR->M:t5·q3 + t7·q6 + t10·q7
+GPR(AD)->MAR:t3·q1 + t3·q2 + t3·q3 + t3·q4 + t3·q5 + t5·q5 + t4·q6 + t6·q6 + t3·q7 + t6·q8 + t14·q8
+GPR->M:t5·q3 + t7·q6 + t10·q7 + t5·q8 + t9·q8 + t13·q8
 QR->M:t4·q4 + t5·q6 + t3·q7
 GPR(OP)->OPR:t2
-M->GPR:t4·q1 + t1
+M->GPR:t4·q1 + t1 + t7·q8 + t11·q8
 ACC->GPR:t4·q3 + t6·q6
-GPR+1->GPR:t3·q5 + t3·q6 + t7·q7·F' + t9·q7·F'
+GPR+1->GPR:t3·q5 + t3·q6 + t7·q7·F' + t9·q7·F' + t8·q8 + t12·q8
 QR->GPR:t5·q5 + t5·q7
 GPR'->GPR:t5·q6
 Co2 GPR:t4·q6
@@ -16,9 +16,13 @@ Co2 GPR:t4·q6
 M->QR:t4·q2 + t4·q5 + t6·q5 + t5·q7
 GPR+ACC->ACC:t5·q1 + t6·q5
 ROL FAQ:t6·q7 + t8·q7 + t10·q7
+SP-1->SP:t3·q8
+SP+1->SP:t9·q8·Zb' + t9·q8·Zb·Zsc
+SP->MAR:t4·q8 + t10·q8
+1->OVF:t9·q8·Zb·Zsc
 $
-SR+1->SR:t0 + t1 + t2 + t3·q1 + t4·q1 + t3·q2 + t3·q3 + t4·q3 + t3·q4 + t3·q5 + t4·q5 + t5·q5 + t3·q6 + t4·q6 + t5·q6 + t6·q6 + t3·q7 + t4·q7 + t5·q7 + t6·q7 + t7·q7·Zsc + t8·q7 + t9·q7
-LOAD SR:t5·q1-0 + t4·q2-0 + t5·q3-0  + t4·q4-0 + t6·q5-0   + t7·q6-0 + t7·q7·Zsc'-6 + t10·q7-0
-SC-1->SC:t6·q7
-LOAD SC:t3·q7-31
+SR+1->SR:t0 + t1 + t2 + t3·q1 + t4·q1 + t3·q2 + t3·q3 + t4·q3 + t3·q4 + t3·q5 + t4·q5 + t5·q5 + t3·q6 + t4·q6 + t5·q6 + t6·q6 + t3·q7 + t4·q7 + t5·q7 + t6·q7 + t7·q7·Zsc + t8·q7 + t9·q7 + t3·q8 + t4·q8 + t5·q8 + t6·q8 + t7·q8 + t8·q8 + t9·q8·Zb·Zsc' + t10·q8 + t11·q8 + t12·q8 + t13·q8
+LOAD SR:t5·q1-0 + t4·q2-0 + t5·q3-0 + t4·q4-0 + t6·q5-0 + t7·q6-0 + t7·q7·Zsc'-6 + t10·q7-0 + t9·q8·Zb'-0 + t9·q8·Zb·Zsc-0 + t14·q8-7
+SC-1->SC:t6·q7 + t14·q8
+LOAD SC:t3·q7-31 + t3·q8-3
 $

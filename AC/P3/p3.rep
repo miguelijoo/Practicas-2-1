@@ -6,3 +6,4 @@ STQ true 2 q4
 LDAQ true 3 q5
 STAQ true 5 q6
 ZEROS32 true 8 q7
+INC64 true 8 q8
