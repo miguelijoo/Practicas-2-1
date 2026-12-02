@@ -133,4 +133,3 @@ begin
     dbms_output.put_line('Total de DNI procesados: ' || cont);
 end;
 /
-SELECT * FROM votantes;
