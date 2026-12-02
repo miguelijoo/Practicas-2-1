@@ -11,7 +11,6 @@ sem_t semc, sempr, semgen;
 int nc=0, np=0;
 
 void *consume(void *arg1){
-	printf("Entrando consumidor\n");
 	int *v = (int *) arg1;
 	sem_wait(&semc);
 	sem_wait(&semgen);
@@ -20,12 +19,10 @@ void *consume(void *arg1){
 	nc++;
 	sem_post(&semgen);
 	sem_post(&sempr);
-	printf("Saliendo consumidor\n");
 	pthread_exit(NULL);
 }
 
 void *produce(void *arg2){
-	printf("Entrando productor\n");
 	int *v= (int *) arg2;
 	sem_wait(&sempr);
 	sem_wait(&semgen);
@@ -35,7 +32,6 @@ void *produce(void *arg2){
 	sem_post(&semgen);
 	sem_post(&semc);
 	pthread_exit(NULL);
-	printf("Saliendo productor\n");
 }
 
 int main(){
@@ -73,5 +69,17 @@ int main(){
 			fprintf(stderr, "Error al recoger los hilos.\n");
 			exit(EXIT_FAILURE);
 		}
+	}
+	if(sem_destroy(&semgen)){
+		fprintf(stderr, "Error al destruir los semáforos.\n");
+		exit(EXIT_FAILURE);
+	}
+	if(sem_destroy(&semc)){
+		fprintf(stderr, "Error al destruir los semáforos.\n");
+		exit(EXIT_FAILURE);
+	}
+	if(sem_destroy(&sempr)){
+		fprintf(stderr, "Error al destruir los semáforos.\n");
+		exit(EXIT_FAILURE);
 	}
 }
