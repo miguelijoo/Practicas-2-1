@@ -3,7 +3,7 @@
 #include <pthread.h>
 #include <semaphore.h>
 
-struct semaforos{ //Esto vale? O es trampa?
+struct semaforos{
 	sem_t *semA, *semB;
 };
 
